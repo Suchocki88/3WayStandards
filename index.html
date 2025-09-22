@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3-Way Switch Circuit Simulator - Standards Alignment</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+            background-color: #f8f9fa;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #3498db, #2c3e50);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 2.2em;
+        }
+        
+        .header p {
+            margin: 10px 0 0 0;
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .activity-overview {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 15px;
+        }
+        
+        .overview-item {
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .overview-label {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .selector-container {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .state-selector {
+            margin-bottom: 20px;
+        }
+        
+        select {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            border: 2px solid #bdc3c7;
+            border-radius: 5px;
+            background-color: white;
+            color: #2c3e50;
+        }
+        
+        select:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+        }
+        
+        .standards-content {
+            display: none;
+            margin-top: 20px;
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        .standards-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .standard-item {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+        
+        .standard-header {
+            background: #e9ecef;
+            padding: 15px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s;
+        }
+        
+        .standard-header:hover {
+            background: #dee2e6;
+        }
+        
+        .standard-code {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .coverage-badge {
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .full-coverage {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .partial-coverage {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .related-coverage {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+        
+        .standard-details {
+            padding: 15px;
+            display: none;
+        }
+        
+        .standard-details.expanded {
+            display: block;
+        }
+        
+        .expand-icon {
+            transition: transform 0.3s;
+        }
+        
+        .expand-icon.rotated {
+            transform: rotate(180deg);
+        }
+        
+        .standard-description {
+            margin-bottom: 10px;
+            font-style: italic;
+            color: #6c757d;
+        }
+        
+        .alignment-explanation {
+            color: #495057;
+        }
+        
+        .no-standards {
+            text-align: center;
+            color: #6c757d;
+            padding: 40px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>3-Way Switch Circuit Simulator</h1>
+        <p>Standards Alignment Tool</p>
+    </div>
+
+    <div class="activity-overview">
+        <h2>Activity Overview</h2>
+        <p><strong>Primary Target:</strong> Mississippi PHY.5.9 - Design and draw a schematic of a circuit that will turn on/off a light from two locations in a room like those found in most homes.</p>
+        
+        <div class="overview-grid">
+            <div class="overview-item">
+                <div class="overview-label">Grade Level</div>
+                <div>High School Physics</div>
+            </div>
+            <div class="overview-item">
+                <div class="overview-label">Duration</div>
+                <div>45 minutes</div>
+            </div>
+            <div class="overview-item">
+                <div class="overview-label">Activity Type</div>
+                <div>Interactive Circuit Design Simulation</div>
+            </div>
+            <div class="overview-item">
+                <div class="overview-label">Key Concepts</div>
+                <div>3-way switches, electrical circuits, current flow, troubleshooting</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="selector-container">
+        <div class="state-selector">
+            <label for="stateSelect"><strong>Select Your State Standards:</strong></label>
+            <select id="stateSelect" onchange="showStandards()">
+                <option value="">Choose a state...</option>
+                <option value="mississippi">Mississippi Science Standards</option>
+                <option value="ngss">Next Generation Science Standards (NGSS)</option>
+                <option value="texas">Texas Essential Knowledge and Skills (TEKS)</option>
+                <option value="california">California Science Standards</option>
+                <option value="florida">Florida Standards</option>
+                <option value="newyork">New York State Learning Standards</option>
+                <option value="virginia">Virginia Standards of Learning</option>
+                <option value="northcarolina">North Carolina Essential Standards</option>
+            </select>
+        </div>
+
+        <div id="standards-container">
+            <div class="no-standards">
+                <p>Select a state above to view relevant standards alignments.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const standardsData = {
+            mississippi: [
+                {
+                    code: "PHY.5.9",
+                    title: "Circuit Design - Multiple Control Points",
+                    description: "Design and draw a schematic of a circuit that will turn on/off a light from two locations in a room like those found in most homes.",
+                    coverage: "full",
+                    alignment: "This simulation directly addresses PHY.5.9 by having students design a working 3-way switch circuit. Students create schematics through interactive connection-making, test their designs, and troubleshoot until they achieve proper functionality from two locations."
+                },
+                {
+                    code: "PHY.5.7",
+                    title: "Circuit Analysis",
+                    description: "Analyze and explain the function of simple series and parallel circuits.",
+                    coverage: "partial",
+                    alignment: "Students analyze how 3-way switches create different current paths through traveler wires, understanding series circuit principles in a complex application."
+                },
+                {
+                    code: "PHY.5.8",
+                    title: "Electrical Components",
+                    description: "Investigate the relationship between voltage, current, and resistance in electrical circuits.",
+                    coverage: "related",
+                    alignment: "While focused on switching logic rather than Ohm's law, students observe how circuit continuity affects current flow and light operation."
+                }
+            ],
+            ngss: [
+                {
+                    code: "HS-ETS1-2",
+                    title: "Engineering Design Process",
+                    description: "Design solutions to complex local or global problems by breaking them down into smaller, more manageable problems that can be solved through engineering.",
+                    coverage: "full",
+                    alignment: "Students break down the complex 3-way switch problem into manageable components: understanding switch logic, identifying connection points, testing solutions, and iterating based on feedback."
+                },
+                {
+                    code: "HS-ETS1-3",
+                    title: "Solution Evaluation",
+                    description: "Evaluate solutions based on prioritized criteria and trade-offs that account for a range of constraints.",
+                    coverage: "partial",
+                    alignment: "Students evaluate their circuit designs based on functionality criteria and troubleshoot when circuits don't work as expected."
+                },
+                {
+                    code: "HS-PS3-3",
+                    title: "Electrical Technologies",
+                    description: "Design, build, and refine a device that works within given constraints to convert one form of energy into another form of energy.",
+                    coverage: "related",
+                    alignment: "While not converting energy forms, students design electrical systems that control energy flow to lighting loads."
+                }
+            ],
+            texas: [
+                {
+                    code: "PHYS.5(F)",
+                    title: "Circuit Design and Analysis",
+                    description: "Design, construct, and calculate in terms of current through, potential difference across, resistance of, and power dissipated by electrical circuit elements connected in both series and parallel combinations.",
+                    coverage: "partial",
+                    alignment: "Students design and construct (virtually) circuits with series elements, focusing on current path analysis rather than calculations."
+                },
+                {
+                    code: "PHYS.2(I)",
+                    title: "Engineering Design",
+                    description: "Use engineering design processes to analyze problems and propose solutions.",
+                    coverage: "full",
+                    alignment: "Students follow engineering design process: identify problem (dual-location control), design solution (3-way circuit), test and iterate based on results."
+                }
+            ],
+            california: [
+                {
+                    code: "HS-ETS1-2",
+                    title: "Engineering Design Solutions",
+                    description: "Design solutions to complex problems by breaking them down into smaller, more manageable problems.",
+                    coverage: "full",
+                    alignment: "The 3-way switch challenge requires students to break down complex multi-location control into understanding individual switch behavior and traveler wire connections."
+                },
+                {
+                    code: "HS-PS3-3",
+                    title: "Electrical Systems Design",
+                    description: "Design, build, and refine a device that works within given constraints.",
+                    coverage: "partial",
+                    alignment: "Students design electrical switching systems within the constraints of available connection points and proper electrical safety principles."
+                }
+            ],
+            florida: [
+                {
+                    code: "SC.912.P.10.20",
+                    title: "Circuit Analysis",
+                    description: "Analyze the relationships between current, voltage, resistance, and power in series and parallel circuits.",
+                    coverage: "partial",
+                    alignment: "Students analyze current flow relationships in 3-way circuits, observing how switch positions affect circuit continuity and current paths."
+                },
+                {
+                    code: "SC.912.N.4.2",
+                    title: "Problem-Solving Strategies",
+                    description: "Weigh the merits of alternative strategies for solving a specific problem.",
+                    coverage: "full",
+                    alignment: "Students evaluate different wiring strategies, use hint system to refine approaches, and compare their solutions with correct implementations."
+                }
+            ],
+            newyork: [
+                {
+                    code: "HS-ETS1-2",
+                    title: "Engineering Design",
+                    description: "Design solutions to complex problems by breaking them into smaller, manageable problems that can be solved through engineering.",
+                    coverage: "full",
+                    alignment: "Students decompose the dual-control lighting problem into switch logic understanding, connection identification, and systematic testing protocols."
+                },
+                {
+                    code: "HS-PS3-3",
+                    title: "Energy Systems",
+                    description: "Design, build, and refine a device that works within given constraints to convert one form of energy into another.",
+                    coverage: "related",
+                    alignment: "While focused on switching rather than energy conversion, students design systems that control electrical energy delivery to lighting loads."
+                }
+            ],
+            virginia: [
+                {
+                    code: "PH.12",
+                    title: "Electrical Circuits",
+                    description: "The student will investigate and understand how to analyze and design electrical circuits.",
+                    coverage: "full",
+                    alignment: "Students investigate 3-way switch circuits by designing, analyzing current flow, and understanding how complex switching systems operate in real homes."
+                },
+                {
+                    code: "PH.1",
+                    title: "Scientific Investigation",
+                    description: "The student will demonstrate an understanding of scientific reasoning, logic, and the nature of science by planning and conducting investigations.",
+                    coverage: "partial",
+                    alignment: "Students conduct systematic investigations of circuit behavior, forming hypotheses about switch connections and testing through simulation."
+                }
+            ],
+            northcarolina: [
+                {
+                    code: "EEn.2.8.3",
+                    title: "Technology and Design",
+                    description: "Evaluate technologies that use renewable and nonrenewable resources considering their environmental impact.",
+                    coverage: "related",
+                    alignment: "While not directly about renewables, efficient electrical control systems like 3-way switches contribute to energy-conscious building design."
+                },
+                {
+                    code: "PSc.3.2.4",
+                    title: "Electrical Circuits",
+                    description: "Analyze the relationship among voltage, resistance, and current in series and parallel circuits.",
+                    coverage: "partial",
+                    alignment: "Students analyze how 3-way switches create different current paths, understanding circuit continuity principles in practical applications."
+                }
+            ]
+        };
+
+        function showStandards() {
+            const select = document.getElementById('stateSelect');
+            const container = document.getElementById('standards-container');
+            const selectedState = select.value;
+            
+            if (!selectedState) {
+                container.innerHTML = '<div class="no-standards"><p>Select a state above to view relevant standards alignments.</p></div>';
+                return;
+            }
+            
+            const standards = standardsData[selectedState];
+            if (!standards || standards.length === 0) {
+                container.innerHTML = '<div class="no-standards"><p>No standards data available for this state.</p></div>';
+                return;
+            }
+            
+            let html = '<div class="standards-content active">';
+            
+            standards.forEach((standard, index) => {
+                const badgeClass = `${standard.coverage}-coverage`;
+                const badgeText = standard.coverage.charAt(0).toUpperCase() + standard.coverage.slice(1) + ' Coverage';
+                
+                html += `
+                    <div class="standard-item">
+                        <div class="standard-header" onclick="toggleStandard(${index})">
+                            <div>
+                                <span class="standard-code">${standard.code}</span>
+                                <span> - ${standard.title}</span>
+                            </div>
+                            <div>
+                                <span class="coverage-badge ${badgeClass}">${badgeText}</span>
+                                <span class="expand-icon" id="icon-${index}">▼</span>
+                            </div>
+                        </div>
+                        <div class="standard-details" id="details-${index}">
+                            <div class="standard-description">${standard.description}</div>
+                            <div class="alignment-explanation"><strong>Alignment:</strong> ${standard.alignment}</div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            html += '</div>';
+            container.innerHTML = html;
+        }
+        
+        function toggleStandard(index) {
+            const details = document.getElementById(`details-${index}`);
+            const icon = document.getElementById(`icon-${index}`);
+            
+            if (details.classList.contains('expanded')) {
+                details.classList.remove('expanded');
+                icon.classList.remove('rotated');
+            } else {
+                details.classList.add('expanded');
+                icon.classList.add('rotated');
+            }
+        }
+    </script>
+</body>
+</html>
